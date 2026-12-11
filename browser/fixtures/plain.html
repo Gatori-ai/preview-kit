@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Plain fixture</title>
+<style>
+body { margin:0; background:#fdfcf8; color:#222222; font:16px/1.5 Georgia, serif; }
+h1, h2 { font-family: Arial, Helvetica, sans-serif; color:#111111; }
+section { padding: 64px 24px; }
+.card { background:#ffffff; border:1px solid #dddddd; border-radius:12px; padding:20px; }
+.btn { background:#0a7d5a; color:#ffffff; border-radius:8px; padding:10px 16px; display:inline-block; }
+.muted { color:#777777; }
+.icon { font-family: 'Material Icons'; }
+code { font-family: Menlo, monospace; }
+</style><!-- preview-kit -->
+<script>(function(){try{if(!/[?&](preview|pk)(=|&|$)/.test(location.search)&&sessionStorage.getItem('preview-kit:on')!=='1')return}catch(e){return}var s=document.createElement('script');s.src='/preview-kit.js';s.async=true;document.head.appendChild(s)})();</script>
+</head>
+<body>
+<section><h1>Plain page heading</h1><p>Body copy in Georgia.</p><p class="muted">Muted line.</p><a class="btn">Button</a><code>code stays mono</code></section>
+<section><div class="card"><h2>Card heading</h2><p>Card text.</p></div></section>
+<div id="late"></div>
+<script>setTimeout(function(){document.getElementById('late').innerHTML='<p class="late-p">Added later</p>'},300)</script>
+</body></html>

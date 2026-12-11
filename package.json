@@ -1,0 +1,15 @@
+{
+  "name": "preview-kit",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "description": "Add ?preview to the address of any page and try fonts, colors and shapes on it live, then hand the settings to your AI assistant to keep.",
+  "type": "module",
+  "bin": { "preview": "bin/preview.mjs" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node bin/preview.mjs serve --open",
+    "test": "node --test",
+    "test:browser": "node browser/check.mjs"
+  }
+}
