@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-night.png">
-    <img src="assets/banner.png" alt="Preview Kit. Try fonts and colors on your own page. Keep the look you like. Brought to you by Gatori.ai" width="100%">
+    <img src="assets/banner.png" alt="Preview Kit. Try fonts and colors on your live page. Brought to you by Gatori.ai" width="100%">
   </picture>
 </p>
 
@@ -92,6 +92,8 @@ node bin/preview.mjs check <folder or file>  list which pages have the line
 node bin/preview.mjs remove <folder or file> take the line and the file out
 node bin/preview.mjs snippet                 print the line, for a framework layout
 ```
+
+`add` and `snippet` take `--src <address>` when `preview-kit.js` lives at an address of your own, such as a file uploaded to a site builder.
 
 ## What is in the folder
 

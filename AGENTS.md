@@ -27,7 +27,7 @@ Preview Kit is a panel that opens on a web page when its address ends in `?previ
 The person may give you only the address, github.com/Gatori-ai/preview-kit, and ask you to set it up. Do the setup yourself; they should never need to download or unzip anything.
 
 1. Check for Node 20 or later (`node --version`) and git (`git --version`). If Node is missing, say so in one line and offer to install it (from nodejs.org, or with their package manager). Go on after their yes.
-2. Use the folder they name for Preview Kit. If they named none, use a folder named `Preview Kit` in their home folder, and say where you put it. Keep it outside their site's folder, so the tool is never published with their site. Clone into it: `git clone https://github.com/Gatori-ai/preview-kit.git "<folder>"`. Without git, download https://github.com/Gatori-ai/preview-kit/archive/refs/heads/main.zip and unpack it there yourself.
+2. Use the folder they name for Preview Kit. If they named none, use a folder named `Preview Kit` in their home folder, and say where you put it. Keep it outside their site's folder, so the tool is never published with their site; a folder beside the site folder is fine. Clone into it: `git clone https://github.com/Gatori-ai/preview-kit.git "<folder>"`. Without git, download https://github.com/Gatori-ai/preview-kit/archive/refs/heads/main.zip and unpack it there yourself.
 3. There is nothing to install. Every command below runs from inside the Preview Kit folder, and `<folder>` in a command is the full path to the person's own site folder.
 4. Pick the next step:
    - They asked for the panel on their page: go to "Add the panel to their page".
@@ -35,7 +35,7 @@ The person may give you only the address, github.com/Gatori-ai/preview-kit, and 
 
 ## Show the demo
 
-Start the demo in the background so it keeps running: `node bin/preview.mjs serve --open` (leave out `--open` if they asked for no browser). It prints an address such as `http://localhost:4762/?preview`; when 4762 is taken it uses the next free port. Tell them the address, and that Maya Okafor is made up. Then offer to add the panel to a page of theirs.
+Start the demo as a background task, the way your tool runs a long-lived command, so it keeps running while you go on: `node bin/preview.mjs serve --open` (leave out `--open` if they asked for no browser). Stop it by ending that task when they are done. It prints an address such as `http://localhost:4762/?preview`; when 4762 is taken it uses the next free port. Tell them the address, and that Maya Okafor is made up. Then offer to add the panel to a page of theirs.
 
 ## Add the panel to their page
 
@@ -49,7 +49,7 @@ Start the demo in the background so it keeps running: `node bin/preview.mjs serv
    | On a hosted builder (Squarespace, Wix, WordPress, Kajabi and so on) | The panel needs `preview-kit.js` at a web address and a place for header code. If the builder can store an uploaded `.js` file at a stable address, upload `kit/preview-kit.js`, then run `node bin/preview.mjs snippet --src "<that address>"` and give the person the printed line to paste into the builder's header code box (or paste it yourself if you have access). If the builder cannot store the file, say so plainly and stop |
 
 3. **Give them an address that opens the panel.**
-   - The site is on their computer: start it in the background with `node bin/preview.mjs serve "<folder>" --open` (leave out `--open` if they asked for no browser) and tell them the address it prints. A page in a subfolder is at the same address with its path, for example `http://localhost:4762/course/steady.html?preview`. If the site already has its own dev server, use that address with `?preview` on the end.
+   - The site is on their computer: start it as a background task with `node bin/preview.mjs serve "<folder>" --open` (leave out `--open` if they asked for no browser) and tell them the address it prints. Keep it running while they try looks and while you make a look permanent; end the task when they are finished. A page in a subfolder is at the same address with its path, for example `http://localhost:4762/course/steady.html?preview`. If the site already has its own dev server, use that address with `?preview` on the end.
    - The site is already live: the panel reaches the live site the next time it is published. Publishing is their decision. Ask, publish the way the site is normally published after their yes, then give them the live address with `?preview` on the end.
 4. **Tell them how to use it**, in a few lines: the four tabs (Fonts, Colors, Shape, Share); hold **Original** to compare; **Copy settings** at the bottom of the panel, then paste the result back to you; `?preview=off` on the address clears what they were trying. Visitors without `?preview` see the page as it is.
 
@@ -95,7 +95,7 @@ If they paste only a link, or describe the look in words, ask them to press **Co
    | `- No changes yet.` | They copied before choosing anything. Say so and ask them to pick a look first |
    | `Preview link: ...` | Nothing to change. It reopens the page with the look they chose, for comparing in step 4 |
 
-3. **Load the fonts.** For each font marked `(Google Fonts)`, add one link to the page's `<head>`, with `+` for the spaces in a name and the weights the page uses:
+3. **Load the fonts.** For each font marked `(Google Fonts)`, add one link to the page's `<head>`, above the page's own styles, with `+` for the spaces in a name and the weights the page uses. When the page sets no weights, load 400 and 700 for the body font and 700 for the heading font, plus the `Heading weight` value if the settings have one:
 
    ```html
    <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,7 +104,7 @@ If they paste only a link, or describe the look in words, ask them to press **Co
    ```
 
    Tell them in one line that the page now loads those fonts from Google Fonts. If they asked for fonts stored on their own site, download the font files into the site folder and write `@font-face` rules in place of the link. If the site sends a Content-Security-Policy header, add `https://fonts.googleapis.com` to `style-src` and `https://fonts.gstatic.com` to `font-src`.
-4. **Check it.** Open the page with `?preview=off` on the address: that clears the look they were trying, so you see the source as you wrote it. Compare it with the Preview link. If you can take a screenshot without opening a window on their screen, do that; otherwise ask them to look.
+4. **Check it.** Open the page with `?preview=off` on the address: that clears the look they were trying, so you see the source as you wrote it. Compare it with the Preview link: the two should show the same fonts, colors and shapes. A Preview link that does not open is no problem; check the page against the settings list. If you can take a screenshot without opening a window on their screen, do that (for example Google Chrome with `--headless=new --screenshot=<file> "<address>"`); otherwise ask them to look.
 5. **Report** in a few lines: what changed, in which file, and that the loader is still on the page so they can try another look any time. Offer to take it out ("Take the panel out").
 6. If the site is live, the change shows after it is published. Ask before you publish.
 
